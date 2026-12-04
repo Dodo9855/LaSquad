@@ -90,6 +90,10 @@ h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; margin: 0 0 22px; f
 .hl { background: linear-gradient(90deg, var(--orange), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 32rem; }
 .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+/* Sous les boutons du haut : le lien vers l'outil « Nos jeux Steam en commun » */
+.hero-try { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(18, 14, 26, .72); border: 1px solid #3d3156; color: var(--text); font-size: 15px; font-weight: 650; transition: border-color .2s, transform .2s var(--ease); }
+.hero-try:hover { border-color: var(--orange); transform: translateY(-2px); }
+.hero-try .new { background: var(--violet-d); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
 
 
 /* ------------------------------------------------- commandes phares : /soiree en grand, les autres à côté */
