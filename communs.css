@@ -34,8 +34,10 @@
 /* Connexion Steam et choix des amis */
 .cm-step { display: grid; gap: 14px; min-width: 0; }
 .cm-step[hidden] { display: none; }
-.cm-steam { display: flex; justify-content: center; align-items: center; gap: 10px; background: linear-gradient(180deg, #2a475e, #1b2838); color: #fff; font-weight: 750; font-size: 17px; border: 1px solid #3d6c8d; border-radius: 10px; padding: 14px 20px; transition: transform .2s var(--ease), box-shadow .2s; }
-.cm-steam:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px rgba(102, 192, 244, .45); }
+/* Le bouton principal du site (orange, comme « Ajouter à Discord ») */
+.cm-steam { display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--orange); color: #1a0d00; font-weight: 750; font-size: 17px; border-radius: 10px; padding: 14px 20px; transition: transform .2s var(--ease), box-shadow .2s, background-color .2s; }
+.cm-steam:hover { background: #ff8b36; transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(255, 122, 26, .55); }
+.cm-steam:active { transform: translateY(1px); box-shadow: none; transition-duration: .06s; }
 .cm-small { margin: 0; color: #8f84a6; font-size: 13px; line-height: 1.5; }
 .cm-link-btn { justify-self: start; border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cm-link-btn:hover { color: var(--text); }
