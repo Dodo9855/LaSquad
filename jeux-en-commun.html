@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeux Steam en commun : trouvez à quoi jouer entre amis · La Squad</title>
+  <meta name="description" content="Collez les profils Steam de 2 à 6 amis : la page affiche les jeux multijoueurs que vous avez tous, les plus joués d'abord. Sans inscription, en quelques secondes.">
+  <meta property="og:title" content="Nos jeux Steam en commun">
+  <meta property="og:description" content="Collez vos profils Steam : voici les jeux multijoueurs que vous avez tous.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lasquadbot.eu/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lasquadbot.eu/jeux-en-commun.html">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.steamstatic.com https://lasquadbot.eu; font-src 'self'; connect-src https://bot.lasquadbot.eu; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#120e1a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="communs.css?v=1">
+  <script src="communs.js?v=1" defer></script>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="logo-96.png" alt="" width="40" height="40">La Squad</a>
+      <nav>
+        <a class="hide-mobile" href="index.html">Le bot</a>
+        <a class="hide-mobile" href="#questions">Questions</a>
+        <a class="btn small" href="https://discord.com/oauth2/authorize?client_id=1562905950069727302&amp;scope=bot+applications.commands&amp;permissions=19456">Ajouter à Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cm-hero">
+      <div class="wrap cm-grid">
+        <div class="cm-intro">
+          <p class="cm-kicker">Outil Steam</p>
+          <h1>Nos jeux Steam <span class="hl">en commun</span></h1>
+          <p class="cm-lead">Collez les profils Steam de la squad : on vous dit à quels jeux multijoueurs vous pouvez jouer <b>tous ensemble</b>, les plus joués d'abord.</p>
+          <ul class="cm-points">
+            <li>De 2 à 6 profils</li>
+            <li>Sans inscription</li>
+            <li>Seulement les infos publiques de Steam</li>
+          </ul>
+          <img class="cm-otter" src="loutre/manette.webp" alt="" width="300" height="300">
+        </div>
+
+        <form class="cm-form" id="form" novalidate>
+          <p class="cm-form-title">Les profils Steam</p>
+          <div class="cm-fields" id="fields"></div>
+          <button type="button" class="cm-add" id="add">+ Ajouter un ami</button>
+          <p class="cm-help">Lien du profil (<code>steamcommunity.com/id/…</code>), pseudo personnalisé ou SteamID. Sur Steam&nbsp;: clic droit sur le pseudo, puis «&nbsp;Copier l'URL de la page&nbsp;».</p>
+          <button type="submit" class="btn cm-go" id="go">Voir nos jeux en commun</button>
+          <p class="cm-error" id="error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cm-results" id="results" hidden aria-live="polite">
+      <div class="wrap">
+        <div class="cm-players" id="players"></div>
+        <div class="cm-head">
+          <h2 class="cm-count" id="count"></h2>
+          <button type="button" class="btn small ghost" id="share">Copier le lien de la recherche</button>
+        </div>
+        <p class="cm-note" id="note" hidden></p>
+        <div class="cm-games" id="games"></div>
+        <button type="button" class="btn ghost cm-more" id="more" hidden>Voir plus de jeux</button>
+
+        <aside class="cm-cta">
+          <img src="loutre/coucou.webp" alt="" width="200" height="200" loading="lazy">
+          <div>
+            <h2>Et directement dans votre vocal&nbsp;?</h2>
+            <p>Sur Discord, <b>La Squad</b> fait la même chose avec les gens du salon vocal, sans copier de profil&nbsp;: <code>/nosjeux</code>, un jeu tiré au sort, puis la soirée organisée avec les rappels. Il compte aussi le Game Pass, Epic et Battle.net.</p>
+            <div class="actions">
+              <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562905950069727302&amp;scope=bot+applications.commands&amp;permissions=19456">Ajouter La Squad à Discord</a>
+              <a class="btn ghost" href="index.html">Découvrir le bot</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="questions">
+      <div class="wrap cm-faq">
+        <h2 class="h2">Questions</h2>
+        <div class="faq">
+          <details><summary>Comment trouver les jeux Steam qu'on a en commun&nbsp;?</summary><p>Collez le lien du profil Steam de chaque ami dans le formulaire, puis cliquez sur «&nbsp;Voir nos jeux en commun&nbsp;». La page lit les bibliothèques publiques et garde les jeux multijoueurs que tout le monde possède. Les jeux gratuits comptent aussi&nbsp;: tout le monde peut les installer.</p></details>
+          <details><summary>Un profil ne marche pas, pourquoi&nbsp;?</summary><p>Ses détails de jeux sont sûrement privés. Sur Steam&nbsp;: le profil, Modifier le profil, Paramètres de confidentialité, puis «&nbsp;Détails des jeux&nbsp;: Public&nbsp;». Vérifiez aussi que le lien est bien celui du profil.</p></details>
+          <details><summary>Dans quel ordre sont les jeux&nbsp;?</summary><p>Les plus joués d'abord, en additionnant les heures de toute la squad. Ce sont souvent ceux qui plaisent à tout le monde.</p></details>
+          <details><summary>Qu'est-ce que vous gardez&nbsp;?</summary><p>Rien en base de données. Les bibliothèques lues restent quelques minutes en mémoire pour aller plus vite si vous relancez la recherche, puis elles sont oubliées. Les données viennent de l'API publique de Steam.</p></details>
+          <details><summary>Et si on joue aussi hors Steam&nbsp;?</summary><p>Cette page ne lit que Steam. Le bot Discord <a class="cm-link" href="index.html">La Squad</a> compte aussi le Game Pass, Epic, Battle.net et les jeux ajoutés à la main.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav class="foot-links" aria-label="Informations">
+        <a href="index.html">Le bot La Squad</a>
+        <a href="https://discord.gg/kfkbDfQN4k" target="_blank" rel="noopener">Serveur support</a>
+        <a href="cgu.html">Conditions d'utilisation</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgu.html#mentions-legales">Mentions légales</a>
+      </nav>
+      <div class="foot-bottom">
+        <span>© 2026 La Squad</span>
+        <span>Données issues de Steam. La Squad n'est pas affilié à Valve ni à Steam.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

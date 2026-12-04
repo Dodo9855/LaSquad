@@ -1,0 +1,78 @@
+/* « Nos jeux Steam en commun » (jeux-en-commun.html), en plus de style.css : mêmes couleurs, même police. */
+
+.cm-hero { position: relative; background: radial-gradient(900px 420px at 15% 0%, rgba(124, 58, 237, .28), transparent 70%), var(--night); }
+.cm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 64px 72px; }
+.cm-intro { position: relative; min-width: 0; }
+.cm-kicker { margin: 0 0 10px; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.cm-intro h1 { font-size: clamp(38px, 4.6vw, 62px); }
+.cm-lead { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 34rem; }
+.cm-lead b { color: var(--text); }
+.cm-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--muted); font-weight: 600; }
+.cm-points li { display: flex; gap: 10px; align-items: center; }
+.cm-points li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; }
+.cm-otter { display: block; width: 210px; height: auto; margin-top: 28px; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .5)); }
+
+.cm-form { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 14px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
+.cm-form-title { margin: 0; font-weight: 800; font-size: 20px; }
+.cm-fields { display: grid; gap: 10px; }
+.cm-field { display: flex; gap: 8px; align-items: center; }
+.cm-field label { width: 26px; flex: none; color: var(--muted); font-family: var(--mono); font-size: 14px; text-align: center; }
+.cm-field input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: #0d0a13; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; transition: border-color .2s; }
+.cm-field input:focus { outline: none; border-color: var(--violet); }
+.cm-field input.bad { border-color: #e5484d; }
+.cm-field .cm-x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--raised); color: var(--muted); font: inherit; font-size: 18px; cursor: pointer; }
+.cm-field .cm-x:hover { color: var(--text); background: #30263f; }
+.cm-field-error { margin: -4px 0 0 34px; color: #ff8a8d; font-size: 14px; }
+.cm-add { justify-self: start; border: 1px dashed #3d3156; background: none; color: var(--muted); font: inherit; font-weight: 650; font-size: 15px; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.cm-add:hover { color: var(--text); border-color: var(--violet); }
+.cm-help { margin: 0; color: #8f84a6; font-size: 14px; line-height: 1.5; }
+.cm-help code { white-space: normal; }
+.cm-go { justify-content: center; border: 0; font: inherit; font-weight: 750; cursor: pointer; }
+.cm-go[disabled] { opacity: .7; cursor: progress; transform: none; box-shadow: none; }
+.cm-error { margin: 0; color: #ff8a8d; font-weight: 600; }
+
+.cm-results .wrap { padding-block: 56px 24px; border-top: 1px solid var(--line); }
+.cm-players { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.cm-player { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 5px; min-width: 0; }
+.cm-player img, .cm-player .cm-noavatar { width: 34px; height: 34px; border-radius: 50%; flex: none; background: var(--raised); }
+.cm-player b { display: block; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.cm-player span { display: block; color: var(--muted); font-size: 13px; }
+.cm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 8px; }
+.cm-count { margin: 0; font-size: clamp(26px, 3vw, 38px); font-weight: 850; line-height: 1.1; }
+.cm-head .btn { border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.cm-note { margin: 0 0 8px; color: var(--muted); }
+.cm-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 20px; }
+.cm-game { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .2s var(--ease), border-color .2s; min-width: 0; }
+.cm-game:hover { transform: translateY(-3px); border-color: #3d3156; }
+.cm-game img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; background: #0d0a13; }
+.cm-game-body { padding: 12px 14px 14px; display: grid; gap: 8px; }
+.cm-game-name { font-weight: 800; font-size: 17px; line-height: 1.25; }
+.cm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-tag { font-size: 13px; font-weight: 650; padding: 2px 9px; border-radius: 999px; background: var(--raised); color: var(--muted); }
+.cm-tag.free { background: rgba(59, 165, 93, .18); color: #7ee2a0; }
+.cm-tag.coop { background: rgba(139, 92, 246, .2); color: #c4b0ff; }
+.cm-hours { color: #8f84a6; font-size: 14px; }
+.cm-more { display: flex; margin: 24px auto 0; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.cm-empty { grid-column: 1 / -1; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); }
+
+.cm-cta { margin-top: 56px; display: flex; gap: 28px; align-items: center; background: linear-gradient(120deg, rgba(124, 58, 237, .22), rgba(255, 122, 26, .12)); border: 1px solid #3d3156; border-radius: 18px; padding: 28px; }
+.cm-cta img { width: 150px; height: auto; flex: none; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .5)); }
+.cm-cta > div { min-width: 0; }
+.cm-cta h2 { margin: 0 0 8px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 850; line-height: 1.15; }
+.cm-cta p { margin: 0 0 18px; color: var(--muted); max-width: 46rem; }
+.cm-cta p b { color: var(--text); }
+.cm-cta code { white-space: nowrap; }
+
+.cm-faq { max-width: 860px; }
+.cm-link { color: var(--gold); text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .cm-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px 48px; }
+  .cm-otter { display: none; }
+  .cm-cta { flex-direction: column; text-align: center; align-items: center; padding: 24px 18px; }
+  .cm-cta img { width: 110px; }
+  .cm-cta .actions { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-game, .cm-game:hover { transition: none; transform: none; }
+}
